@@ -7,10 +7,13 @@
 
 import Foundation
 import Combine
+import FactoryKit
 
 @MainActor
 final class WelcomeViewModel: ObservableObject {
+	@Injected(\.appInfoStore) var appInfoStore
+	
 	func getAppName() -> String {
-		return "Income Ultra"
+		appInfoStore.name
 	}
 }
